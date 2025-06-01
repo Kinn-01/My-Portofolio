@@ -333,12 +333,14 @@ p {
 
 .project-layer a {
   display: inline-flex;
-  width: 5rem;
-  height: 5rem;
-  background: var(--text-color);
-  border-radius: 50%;
+  /* width: 10rem;
+  height: 10rem; */
+  /* background: var(--text-color);
+  border-radius: 50%; */
   justify-content: center;
   align-items: center;
+  text-decoration: none;
+  color: inherit; 
 }
 
 .project-layer a i {
@@ -474,3 +476,11 @@ p {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+.expertise-icon {
+  width: 60px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+
