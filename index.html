@@ -1,244 +1,876 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gilman Arief Firmansyah | Portofolio Website</title>
+    <meta
+      name="description"
+      content="Gilman Arief Firmansyah — Software Engineer & Android Developer crafting modern mobile and web applications with Kotlin, Flutter, and React."
+    />
+    <title>Gilman Arief Firmansyah — Software Engineer & Android Developer</title>
     <link rel="icon" href="Assets/Icon.jpeg" />
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="CSS/style.css" />
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
-    <!-- !!! -->
+    <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- Boxicons -->
+    <!-- Icons -->
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
-    <!-- !!! -->
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="CSS/style.css" />
   </head>
   <body>
-    <!-- Navbar -->
-    <header>
-      <nav class="navbar navbar-expand-lg navbar-dark shadow p fixed-top">
-        <div class="container">
-          <a class="navbar-brand" href="#">Portofolio</a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Ambient Background Layer -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Header / Floating Navigation -->
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-container">
+        <a href="#home" class="brand" aria-label="Gilman Arief Firmansyah Home">
+          <span class="brand-mark">&lt;GAF/&gt;</span>
+          <span class="brand-name">Gilman<span class="accent-dot">.</span></span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#expertise" class="nav-link">Expertise</a></li>
+            <li><a href="#project" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            class="icon-btn theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle color theme"
+            title="Switch Light / Dark Mode"
+          >
+            <i class="bx bx-sun" id="themeIcon"></i>
           </button>
-          <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-              <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#home">Home</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" aria-current="page" href="#about">About Me</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#expertise">Expertise</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#project">Project</a>
-              </li>
-              <li class="nav-item" class="scroll">
-                <a class="nav-link" href="#contact">Contact</a>
-              </li>
-            </ul>
-          </div>
+
+          <a href="#contact" class="btn btn-sm btn-primary nav-cta">
+            <span>Let's Talk</span>
+            <i class="bx bx-right-arrow-alt"></i>
+          </a>
+
+          <button
+            class="icon-btn menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <i class="bx bx-menu" id="menuIcon"></i>
+          </button>
         </div>
-      </nav>
+      </div>
     </header>
-    <!-- !!! -->
 
-    <!-- Home -->
-    <section class="home" id="home">
-      <div class="right">
-        <img src="Assets/Icon.jpeg" alt="profile" />
-        <h2>Gilman Arief Firmansyah</h2>
-        <p>Software Engineer | <span>Android Developer</span></p>
-        <div class="social-media">
-          <a href="https://instagram.com/gilmanfirmansyah?igshid=MzNlNGNkZWQ4Mg=="><i class="bx bxl-instagram"></i></a>
-          <a href="https://www.linkedin.com/in/gilman-arief-firmansyah-54a034246/"><i class="bx bxl-linkedin"></i></a>
-          <!-- <a href="https://web.facebook.com/gilmanarief.firmansyah"><i class="bx bxl-facebook"></i></a> -->
-          <a href="https://github.com/Kinn-01"><i class="bx bxl-github"></i></a>
-        </div>
-        <a href="https://drive.google.com/file/d/1hGUWptGZXEFbE7WMfgwXDvB82CZCwY0Q/view?usp=sharing" class="btn"> Download CV</a>
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+    <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-header">
+        <span class="brand-mark">&lt;GAF/&gt;</span>
+        <button class="icon-btn" id="mobileClose" type="button" aria-label="Close menu">
+          <i class="bx bx-x"></i>
+        </button>
       </div>
-    </section>
-    <!-- !!! -->
-
-    <!-- About Me -->
-    <section class="about" id="about">
-      <div class="about-img" data-aos="fade-right">
-        <img src="Assets/AboutImg.png" alt="" />
-      </div>
-      <div class="about-content" data-aos="fade-left">
-        <h2 class="heading">About <span>Me</span></h2>
-        <p>
-          Hello, I'm Gilman Arief Firmansyah, a student interested in mobile application development. I have a keen interest in building innovative mobile applications that focus on optimal user experience. As a student, I actively learn various technologies and programming languages relevant for mobile app development, such as Kotlin for Android and Swift for iOS. I also enjoy keeping up with the latest developments in the tech industry and always try to implement best practices in the projects I work on. My ambition is to become a reliable mobile developer who is able to contribute in creating digital solutions that have a positive impact on society.
-        </p>
-        <!-- <a href="" class="btn">Read More</a> -->
-      </div>
-    </section>
-    <!-- !!! -->
-
-    <!-- Expertise -->
-    <section class="expertise" id="expertise">
-      <h2 class="heading">My <span>Expertise</span></h2>
-
-      <div class="expertise-container">
-        <div class="expertise-box" data-aos="fade-right">
-          <img src="Assets/html.svg" alt="html Logo" class="expertise-icon" />
-          <h3>HTML</h3>
-          <p>HTML stands for Hypertext Markup Language, HTML is a coding or programming language used to create web pages that are displayed in a web browser. Most of the pages you find on the internet mostly use HTML language.</p>
-          <a href="https://www.w3schools.com/html/" class="btn">Read More</a>
-        </div>
-
-        <div class="expertise-box" data-aos="fade-right">
-          <img src="Assets/css.svg" alt="css Logo" class="expertise-icon" />
-          <h3>CSS</h3>
-          <p>CSS, is a stylesheet language used to define the visual presentation of web pages. It's one of the core technologies of the web, alongside HTML and JavaScript. While HTML structures the content and JavaScript provides interactivity, CSS handles the styling and layout.</p>
-          <a href="https://www.w3schools.com/css/" class="btn">Read More</a>
-        </div>
-
-        <div class="expertise-box" data-aos="fade-left">
-          <img src="Assets/js.svg" alt="js Logo" class="expertise-icon" />
-          <h3>JavaScript</h3>
-          <p>JavaScript is a programming language used to add dynamic interactions and functionality to web pages. JavaScript functions include making web pages more interactive by adding animations, validating forms, managing page content, and interacting with servers.</p>
-          <a href="https://www.w3schools.com/js/" class="btn">Read More</a>
-        </div>
-
-        <div class="expertise-box" data-aos="fade-right">
-          <img src="Assets/Kotlin.svg" alt="Kotlin Logo" class="expertise-icon" />
-          <h3>Kotlin</h3>
-          <p>Kotlin is a modern but already mature programming language designed to make developers happier. It's concise, safe, interoperable with Java and other languages, and provides many ways to reuse code between multiple platforms for productive programming.</p>
-          <a href="https://kotlinlang.org/docs/getting-started.html" class="btn">Read More</a>
-        </div>
-        
-
-        <div class="expertise-box" data-aos="fade-up">
-          <i class="bx bxl-react" class="expertise-icon" ></i>
-          <h3>ReactJS</h3>
-          <p>React is the library for web and native user interfaces. Build user interfaces out of individual pieces called components written in JavaScript.</p>
-          <a href="https://react.dev/learn" class="btn">Read More</a>
-        </div>
-
-        <div class="expertise-box" data-aos="fade-left">
-          <img src="Assets/flutter.svg" alt="flutter Logo" class="expertise-icon" />
-          <h3>Flutter</h3>
-          <p>Flutter is an open source framework for building beautiful, natively compiled, multi-platform applications from a single codebase. · Fast · Productive.</p>
-          <a href="https://flutter.dev/" class="btn">Read More</a>
+      <ul class="mobile-nav-links">
+        <li><a href="#home" class="mobile-link active">00 / Home</a></li>
+        <li><a href="#about" class="mobile-link">01 / About Me</a></li>
+        <li><a href="#expertise" class="mobile-link">02 / Expertise</a></li>
+        <li><a href="#project" class="mobile-link">03 / Projects</a></li>
+        <li><a href="#contact" class="mobile-link">04 / Contact</a></li>
+      </ul>
+      <div class="mobile-drawer-footer">
+        <a
+          href="https://drive.google.com/file/d/1hGUWptGZXEFbE7WMfgwXDvB82CZCwY0Q/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-full"
+        >
+          <i class="bx bx-download"></i>
+          <span>Download CV</span>
+        </a>
+        <div class="mobile-socials">
+          <a
+            href="https://github.com/Kinn-01"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <i class="bx bxl-github"></i>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/gilman-arief-firmansyah-54a034246/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <i class="bx bxl-linkedin"></i>
+          </a>
+          <a
+            href="https://instagram.com/gilmanfirmansyah?igshid=MzNlNGNkZWQ4Mg=="
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            <i class="bx bxl-instagram"></i>
+          </a>
         </div>
       </div>
-    </section>
-    <!-- !!! -->
+    </aside>
 
-    <!-- Project -->
-    <section class="project" id="project">
-      <h2 class="heading">Latest <span>Project</span></h2>
-      <div class="project-container">
-        <div class="project-box" data-aos="fade-right">
-          <img src="Assets/etafilia.png" alt="" />
-          <div class="project-layer">
-            <h4>Etafilia</h4>
-            <p>
-              <a href="https://etafilia.com/" target="_blank" rel="noopener noreferrer">
-                Solusi Transformasi Digital
-              </a>
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero section" id="home">
+        <div class="container hero-grid">
+          <div class="hero-content reveal">
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span>Available for Mobile &amp; Web Projects</span>
+            </div>
+
+            <p class="hero-eyebrow mono">Hello, I'm</p>
+            <h1 class="hero-title">
+              Gilman Arief <span class="text-gradient">Firmansyah</span>
+            </h1>
+
+            <div class="hero-role">
+              <span class="role-static">Software Engineer</span>
+              <span class="role-divider">/</span>
+              <span class="role-dynamic-wrap">
+                <span class="role-dynamic" id="roleTyper">Android Developer</span>
+                <span class="cursor-blink" aria-hidden="true">|</span>
+              </span>
+            </div>
+
+            <p class="hero-desc">
+              Crafting clean, responsive, and user-centered digital products — specializing in
+              native <strong>Android (Kotlin)</strong>, cross-platform <strong>Flutter</strong>, and
+              modern web interfaces that deliver meaningful impact.
             </p>
-          </div>
-        </div>
-        
-        <div class="project-box" data-aos="fade-right">
-          <img src="Assets/etafilia-medium.png" alt="" />
-          <div class="project-layer">
-            <h4>Etafilia</h4>
-            <p>
-              <a href="https://lnkd.in/gi_YkwZZ" target="_blank" rel="noopener noreferrer">
-                Download Etafilia App
+
+            <div class="hero-cta">
+              <a href="#project" class="btn btn-primary">
+                <span>Explore Projects</span>
+                <i class="bx bx-down-arrow-alt"></i>
               </a>
-            </p>
+              <a
+                href="https://drive.google.com/file/d/1hGUWptGZXEFbE7WMfgwXDvB82CZCwY0Q/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-glass"
+              >
+                <i class="bx bx-file"></i>
+                <span>Download CV</span>
+              </a>
+            </div>
+
+            <div class="hero-socials">
+              <span class="mono socials-label">Find me on</span>
+              <div class="social-row">
+                <a
+                  href="https://github.com/Kinn-01"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-pill"
+                  aria-label="GitHub Profile"
+                >
+                  <i class="bx bxl-github"></i>
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/gilman-arief-firmansyah-54a034246/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-pill"
+                  aria-label="LinkedIn Profile"
+                >
+                  <i class="bx bxl-linkedin"></i>
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href="https://instagram.com/gilmanfirmansyah?igshid=MzNlNGNkZWQ4Mg=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-pill"
+                  aria-label="Instagram Profile"
+                >
+                  <i class="bx bxl-instagram"></i>
+                  <span>Instagram</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual Showcase -->
+          <div class="hero-visual reveal delay-1">
+            <div class="portrait-card tilt-card" id="heroCard">
+              <div class="portrait-glow" aria-hidden="true"></div>
+              <div class="portrait-frame">
+                <div class="portrait-backdrop">
+                  <div class="portrait-ring"></div>
+                  <img
+                    src="Assets/AboutImg.png"
+                    alt="Gilman Arief Firmansyah"
+                    class="portrait-img"
+                  />
+                </div>
+                <div class="portrait-meta">
+                  <div>
+                    <span class="meta-label mono">PRIMARY FOCUS</span>
+                    <p class="meta-value">Mobile &amp; Frontend Engineering</p>
+                  </div>
+                  <span class="meta-badge">
+                    <i class="bx bxl-android"></i>
+                    Android
+                  </span>
+                </div>
+              </div>
+
+              <!-- Floating Glass Badges -->
+              <div class="float-badge badge-top-left">
+                <img src="Assets/Kotlin.svg" alt="Kotlin" />
+                <div>
+                  <strong>Kotlin</strong>
+                  <span>Native Android</span>
+                </div>
+              </div>
+
+              <div class="float-badge badge-bottom-right">
+                <img src="Assets/flutter.svg" alt="Flutter" />
+                <div>
+                  <strong>Flutter</strong>
+                  <span>Cross-Platform</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="project-box" data-aos="fade-left">
-          <img src="Assets/comingsoon.png" alt="" />
-          <div class="project-layer">
-            <h4>Coming Soon!</h4>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-            <!-- <a href="#"></i></a> -->
-          </div>
-        </div>
+        <!-- Scroll Cue -->
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+          <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+          <span class="mono">Scroll</span>
+        </a>
+      </section>
 
-        <div class="project-box" data-aos="fade-right">
-          <img src="Assets/comingsoon.png" alt="" />
-          <div class="project-layer">
-            <h4>Coming Soon!</h4>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-            <!-- <a href="#"></i></a> -->
+      <!-- TECH MARQUEE STRIP -->
+      <div class="tech-strip" aria-label="Core Technologies">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item"><i class="bx bxl-android"></i> Android SDK</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item"><i class="bx bx-code-alt"></i> Kotlin</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item"><i class="bx bxl-flutter"></i> Flutter</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item"><i class="bx bxl-react"></i> ReactJS</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item"><i class="bx bxl-javascript"></i> JavaScript</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item"><i class="bx bxl-html5"></i> HTML5</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item"><i class="bx bxl-css3"></i> CSS3</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item"><i class="bx bx-mobile-alt"></i> UI/UX Mobile</span>
+            <span class="marquee-sep">✦</span>
           </div>
-        </div>
-
-        <div class="project-box" data-aos="fade-up">
-          <img src="Assets/comingsoon.png" alt="" />
-          <div class="project-layer">
-            <h4>Coming Soon!</h4>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-            <!-- <a href="#"></i></a> -->
-          </div>
-        </div>
-
-        <div class="project-box" data-aos="fade-left">
-          <img src="Assets/comingsoon.png" alt="" />
-          <div class="project-layer">
-            <h4>Coming Soon!</h4>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-            <!-- <a href="#"></i></a> -->
+          <div class="marquee-group" aria-hidden="true">
+            <span class="marquee-item"><i class="bx bxl-android"></i> Android SDK</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item"><i class="bx bx-code-alt"></i> Kotlin</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item"><i class="bx bxl-flutter"></i> Flutter</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item"><i class="bx bxl-react"></i> ReactJS</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item"><i class="bx bxl-javascript"></i> JavaScript</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item"><i class="bx bxl-html5"></i> HTML5</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item"><i class="bx bxl-css3"></i> CSS3</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item"><i class="bx bx-mobile-alt"></i> UI/UX Mobile</span>
+            <span class="marquee-sep">✦</span>
           </div>
         </div>
       </div>
-    </section>
-    <!-- !!! -->
 
-    <!-- Contact -->
-    <section class="contact" id="contact">
-      <h2 class="heading">Contact <span>Me!</span></h2>
+      <!-- ABOUT SECTION (Bento Grid) -->
+      <section class="about section" id="about">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-index mono">01 / ABOUT ME</span>
+            <h2 class="section-title">
+              Building thoughtful software for <span class="text-gradient">mobile &amp; web</span>
+            </h2>
+          </div>
 
-      <form name="web-portofolio" action="#">
-        <div class="input-box">
-          <input type="text" placeholder="Full Name..." />
-          <input type="email" placeholder="Email..." />
+          <div class="about-bento">
+            <!-- Bio Main Card -->
+            <article class="bento-card bento-bio spotlight-card reveal">
+              <div class="card-tag mono">
+                <i class="bx bx-user-circle"></i>
+                <span>WHO I AM</span>
+              </div>
+              <h3>Passionate about seamless user experiences &amp; clean mobile architecture.</h3>
+              <p>
+                Hello! I'm <strong>Gilman Arief Firmansyah</strong>, a dedicated developer with a
+                strong focus on mobile application development. I enjoy designing and engineering
+                innovative applications that prioritize intuitive user experience, performance, and
+                maintainable code.
+              </p>
+              <p>
+                I actively explore and build with modern mobile and web stacks — including
+                <strong>Kotlin for Android</strong>, <strong>Flutter</strong>,
+                <strong>Swift for iOS</strong>, and <strong>ReactJS</strong>. I stay current with
+                evolving industry standards and strive to deliver digital solutions that create real,
+                positive impact for people.
+              </p>
+              <div class="bio-highlights">
+                <div class="highlight-item">
+                  <span class="highlight-num">Mobile</span>
+                  <span class="highlight-label">Android &amp; Cross-Platform</span>
+                </div>
+                <div class="highlight-item">
+                  <span class="highlight-num">Web</span>
+                  <span class="highlight-label">Modern Interactive UI</span>
+                </div>
+                <div class="highlight-item">
+                  <span class="highlight-num">Clean</span>
+                  <span class="highlight-label">Best-Practice Craft</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Kotlin Code Card -->
+            <article class="bento-card bento-code spotlight-card reveal delay-1">
+              <div class="ide-bar">
+                <div class="ide-dots">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <span class="ide-filename mono">DeveloperProfile.kt</span>
+              </div>
+              <pre class="code-block mono"><code><span class="kw">data class</span> <span class="cls">Developer</span>(
+    <span class="kw">val</span> name: <span class="type">String</span> = <span class="str">"Gilman Arief F."</span>,
+    <span class="kw">val</span> role: <span class="type">String</span> = <span class="str">"Android Developer"</span>,
+    <span class="kw">val</span> coreStack: <span class="type">List</span>&lt;<span class="type">String</span>&gt; = <span class="fn">listOf</span>(
+        <span class="str">"Kotlin"</span>, <span class="str">"Flutter"</span>,
+        <span class="str">"ReactJS"</span>, <span class="str">"JavaScript"</span>
+    ),
+    <span class="kw">val</span> focus: <span class="type">String</span> = <span class="str">"Optimal UX"</span>,
+    <span class="kw">val</span> openToCollaborate: <span class="type">Boolean</span> = <span class="bool">true</span>
+)</code></pre>
+            </article>
+
+            <!-- Core Pillars Cards -->
+            <article class="bento-card bento-pillar spotlight-card reveal">
+              <div class="pillar-icon">
+                <i class="bx bx-mobile-alt"></i>
+              </div>
+              <h4>Mobile-First Mindset</h4>
+              <p>
+                Designing fluid mobile interactions and responsive layouts tuned for real-world
+                Android and multi-platform devices.
+              </p>
+            </article>
+
+            <article class="bento-card bento-pillar spotlight-card reveal delay-1">
+              <div class="pillar-icon">
+                <i class="bx bx-layer"></i>
+              </div>
+              <h4>Modern Engineering</h4>
+              <p>
+                Applying clean code principles, modular components, and up-to-date frameworks to
+                keep apps reliable and scalable.
+              </p>
+            </article>
+
+            <article class="bento-card bento-pillar spotlight-card reveal delay-2">
+              <div class="pillar-icon">
+                <i class="bx bx-rocket"></i>
+              </div>
+              <h4>Continuous Learner</h4>
+              <p>
+                Always adopting emerging tools across the Android, iOS, and frontend ecosystems to
+                build better products every iteration.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERTISE SECTION -->
+      <section class="expertise section" id="expertise">
+        <div class="container">
+          <div class="section-header-split reveal">
+            <div>
+              <span class="section-index mono">02 / EXPERTISE</span>
+              <h2 class="section-title">
+                Tools &amp; <span class="text-gradient">Tech Stack</span>
+              </h2>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-tabs" role="tablist" aria-label="Filter expertise by category">
+              <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">
+                All
+              </button>
+              <button class="filter-btn" type="button" data-filter="mobile" role="tab" aria-selected="false">
+                Mobile
+              </button>
+              <button class="filter-btn" type="button" data-filter="web" role="tab" aria-selected="false">
+                Web
+              </button>
+            </div>
+          </div>
+
+          <div class="expertise-grid" id="expertiseGrid">
+            <!-- Kotlin -->
+            <article class="skill-card spotlight-card reveal" data-category="mobile">
+              <div class="skill-top">
+                <div class="skill-icon-wrap">
+                  <img src="Assets/Kotlin.svg" alt="Kotlin Logo" />
+                </div>
+                <span class="skill-badge mono">Mobile</span>
+              </div>
+              <h3>Kotlin</h3>
+              <p>
+                Primary language for native Android development — writing expressive, null-safe,
+                and maintainable application logic with modern Android APIs.
+              </p>
+              <a
+                href="https://kotlinlang.org/docs/getting-started.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="skill-link mono"
+              >
+                <span>Explore Docs</span>
+                <i class="bx bx-link-external"></i>
+              </a>
+            </article>
+
+            <!-- Flutter -->
+            <article class="skill-card spotlight-card reveal delay-1" data-category="mobile">
+              <div class="skill-top">
+                <div class="skill-icon-wrap">
+                  <img src="Assets/flutter.svg" alt="Flutter Logo" />
+                </div>
+                <span class="skill-badge mono">Mobile</span>
+              </div>
+              <h3>Flutter</h3>
+              <p>
+                Building fast, natively compiled cross-platform apps for Android and iOS from a
+                single expressive UI codebase.
+              </p>
+              <a
+                href="https://flutter.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="skill-link mono"
+              >
+                <span>Explore Docs</span>
+                <i class="bx bx-link-external"></i>
+              </a>
+            </article>
+
+            <!-- ReactJS -->
+            <article class="skill-card spotlight-card reveal delay-2" data-category="web">
+              <div class="skill-top">
+                <div class="skill-icon-wrap react-icon">
+                  <i class="bx bxl-react"></i>
+                </div>
+                <span class="skill-badge mono">Web</span>
+              </div>
+              <h3>ReactJS</h3>
+              <p>
+                Engineering dynamic, component-driven web applications with reusable architecture
+                and smooth state-driven interactions.
+              </p>
+              <a
+                href="https://react.dev/learn"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="skill-link mono"
+              >
+                <span>Explore Docs</span>
+                <i class="bx bx-link-external"></i>
+              </a>
+            </article>
+
+            <!-- JavaScript -->
+            <article class="skill-card spotlight-card reveal" data-category="web">
+              <div class="skill-top">
+                <div class="skill-icon-wrap">
+                  <img src="Assets/js.svg" alt="JavaScript Logo" />
+                </div>
+                <span class="skill-badge mono">Web</span>
+              </div>
+              <h3>JavaScript</h3>
+              <p>
+                Powering interactive web experiences, asynchronous API communication, DOM
+                animations, and client-side application logic.
+              </p>
+              <a
+                href="https://www.w3schools.com/js/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="skill-link mono"
+              >
+                <span>Explore Docs</span>
+                <i class="bx bx-link-external"></i>
+              </a>
+            </article>
+
+            <!-- HTML5 -->
+            <article class="skill-card spotlight-card reveal delay-1" data-category="web">
+              <div class="skill-top">
+                <div class="skill-icon-wrap">
+                  <img src="Assets/html.svg" alt="HTML5 Logo" />
+                </div>
+                <span class="skill-badge mono">Web</span>
+              </div>
+              <h3>HTML5</h3>
+              <p>
+                Structuring clean, semantic, and accessible web pages optimized for usability,
+                performance, and search engine visibility.
+              </p>
+              <a
+                href="https://www.w3schools.com/html/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="skill-link mono"
+              >
+                <span>Explore Docs</span>
+                <i class="bx bx-link-external"></i>
+              </a>
+            </article>
+
+            <!-- CSS3 -->
+            <article class="skill-card spotlight-card reveal delay-2" data-category="web">
+              <div class="skill-top">
+                <div class="skill-icon-wrap">
+                  <img src="Assets/css.svg" alt="CSS3 Logo" />
+                </div>
+                <span class="skill-badge mono">Web</span>
+              </div>
+              <h3>CSS3</h3>
+              <p>
+                Crafting polished design systems, fluid Grid &amp; Flexbox layouts, responsive
+                breakpoints, and subtle micro-animations.
+              </p>
+              <a
+                href="https://www.w3schools.com/css/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="skill-link mono"
+              >
+                <span>Explore Docs</span>
+                <i class="bx bx-link-external"></i>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section class="projects section" id="project">
+        <div class="container">
+          <div class="section-header-split reveal">
+            <div>
+              <span class="section-index mono">03 / FEATURED WORK</span>
+              <h2 class="section-title">
+                Selected <span class="text-gradient">Projects</span>
+              </h2>
+            </div>
+            <a
+              href="https://github.com/Kinn-01"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-glass btn-sm"
+            >
+              <i class="bx bxl-github"></i>
+              <span>More on GitHub</span>
+            </a>
+          </div>
+
+          <div class="projects-grid">
+            <!-- Project 1: Etafilia Web -->
+            <article class="project-card spotlight-card reveal">
+              <div class="project-media project-media-light">
+                <div class="browser-bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <div class="browser-url mono">etafilia.com</div>
+                </div>
+                <img src="Assets/etafilia.png" alt="Etafilia Digital Transformation Platform" />
+              </div>
+              <div class="project-body">
+                <div class="project-tags">
+                  <span class="tag mono">Web Platform</span>
+                  <span class="tag mono">Digital Transformation</span>
+                </div>
+                <h3>Etafilia — Web Platform</h3>
+                <p>
+                  Solusi Transformasi Digital — a modern digital platform designed to help
+                  businesses streamline operations and accelerate their digital transformation.
+                </p>
+                <div class="project-actions">
+                  <a
+                    href="https://etafilia.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    <span>Visit Website</span>
+                    <i class="bx bx-up-arrow-alt arrow-diag"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2: Etafilia App -->
+            <article class="project-card spotlight-card reveal delay-1">
+              <div class="project-media project-media-light">
+                <div class="mobile-notch" aria-hidden="true">
+                  <span class="notch-pill"></span>
+                </div>
+                <img src="Assets/etafilia-medium.png" alt="Etafilia Mobile Application" />
+              </div>
+              <div class="project-body">
+                <div class="project-tags">
+                  <span class="tag mono">Mobile App</span>
+                  <span class="tag mono">Android</span>
+                </div>
+                <h3>Etafilia — Mobile App</h3>
+                <p>
+                  Mobile companion application for the Etafilia ecosystem, engineered for responsive
+                  everyday mobile workflows and seamless user experience on the go.
+                </p>
+                <div class="project-actions">
+                  <a
+                    href="https://lnkd.in/gi_YkwZZ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    <span>Download App</span>
+                    <i class="bx bx-up-arrow-alt arrow-diag"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3: Next Project / Open Lab -->
+            <article class="project-card project-card-upcoming spotlight-card reveal delay-2">
+              <div class="upcoming-visual">
+                <div class="upcoming-grid-bg" aria-hidden="true"></div>
+                <div class="upcoming-badge mono">
+                  <span class="pulse-dot"></span>
+                  <span>IN DEVELOPMENT</span>
+                </div>
+                <div class="upcoming-icon">
+                  <i class="bx bx-code-block"></i>
+                </div>
+              </div>
+              <div class="project-body">
+                <div class="project-tags">
+                  <span class="tag mono">Kotlin / Flutter</span>
+                  <span class="tag mono">Coming Soon</span>
+                </div>
+                <h3>More Experiments &amp; Apps</h3>
+                <p>
+                  Currently crafting new Android, Flutter, and frontend projects. Follow my GitHub
+                  repositories to see latest commits, prototypes, and upcoming releases.
+                </p>
+                <div class="project-actions">
+                  <a
+                    href="https://github.com/Kinn-01"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    <span>View GitHub Repos</span>
+                    <i class="bx bx-up-arrow-alt arrow-diag"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section class="contact section" id="contact">
+        <div class="container">
+          <div class="contact-layout">
+            <!-- Left Info Column -->
+            <div class="contact-info reveal">
+              <span class="section-index mono">04 / CONTACT</span>
+              <h2 class="section-title">
+                Let's build something <span class="text-gradient">great together.</span>
+              </h2>
+              <p class="contact-lead">
+                Have a mobile app idea, a frontend project, or an opportunity to collaborate? Drop a
+                message and I'll get back to you promptly.
+              </p>
+
+              <div class="contact-channels">
+                <a
+                  href="https://www.linkedin.com/in/gilman-arief-firmansyah-54a034246/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="channel-card spotlight-card"
+                >
+                  <div class="channel-icon"><i class="bx bxl-linkedin"></i></div>
+                  <div class="channel-text">
+                    <strong>LinkedIn</strong>
+                    <span>Gilman Arief Firmansyah</span>
+                  </div>
+                  <i class="bx bx-chevron-right channel-arrow"></i>
+                </a>
+
+                <a
+                  href="https://github.com/Kinn-01"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="channel-card spotlight-card"
+                >
+                  <div class="channel-icon"><i class="bx bxl-github"></i></div>
+                  <div class="channel-text">
+                    <strong>GitHub</strong>
+                    <span>@Kinn-01</span>
+                  </div>
+                  <i class="bx bx-chevron-right channel-arrow"></i>
+                </a>
+
+                <a
+                  href="https://instagram.com/gilmanfirmansyah?igshid=MzNlNGNkZWQ4Mg=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="channel-card spotlight-card"
+                >
+                  <div class="channel-icon"><i class="bx bxl-instagram"></i></div>
+                  <div class="channel-text">
+                    <strong>Instagram</strong>
+                    <span>@gilmanfirmansyah</span>
+                  </div>
+                  <i class="bx bx-chevron-right channel-arrow"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Form Column -->
+            <div class="contact-form-card spotlight-card reveal delay-1">
+              <form name="web-portofolio" id="contactForm" novalidate>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="fullName">Full Name</label>
+                    <input
+                      type="text"
+                      id="fullName"
+                      name="nama"
+                      placeholder="John Doe"
+                      required
+                      autocomplete="name"
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="email">Email Address</label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      placeholder="john@example.com"
+                      required
+                      autocomplete="email"
+                    />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="subject">Subject</label>
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="Mobile App Project / Collaboration"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="message">Message</label>
+                  <textarea
+                    id="message"
+                    name="pesan"
+                    rows="5"
+                    placeholder="Tell me about your project, timeline, or idea..."
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                  <span class="btn-label">Send Message</span>
+                  <i class="bx bx-send"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark">&lt;GAF/&gt;</span>
+          <p>&copy; <span id="currentYear">2026</span> Gilman Arief Firmansyah. Crafted with care.</p>
         </div>
 
-        <div class="input-box">
-          <input type="text" placeholder="Email Subject..." />
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#project">Projects</a>
+          <a href="#contact">Contact</a>
         </div>
-        <textarea name="" id="" cols="30" rows="10" placeholder="Your Message..."></textarea>
-        <input type="submit" class="btn" value="Send Message..." />
-      </form>
-    </section>
-    <!-- !!! -->
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-text">
-        <p>Created &copy; 2025 by Gilman Arief</p>
+        <a href="#home" class="back-to-top" aria-label="Back to top" title="Back to top">
+          <i class="bx bx-up-arrow-alt"></i>
+        </a>
       </div>
     </footer>
-    <!-- !!! -->
 
-    <!-- JS -->
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <i class="bx bx-check-circle" id="toastIcon"></i>
+      <span id="toastMessage">Message sent successfully!</span>
+    </div>
+
+    <!-- Scripts -->
     <script src="JS/script.js"></script>
-    <!-- !!! -->
-
-    <!-- Scroll Reveal -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-    <!--  -->
-    <!-- Aos -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-      AOS.init();
-    </script>
-    <!-- !!! -->
   </body>
 </html>
